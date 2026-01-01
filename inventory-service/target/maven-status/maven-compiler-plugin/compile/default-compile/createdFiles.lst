@@ -1,0 +1,6 @@
+com\streamscale\inventoryservice\dto\OrderEvent$OrderDetails.class
+com\streamscale\inventoryservice\dto\OrderEvent.class
+com\streamscale\inventoryservice\repository\InventoryRepository.class
+com\streamscale\inventoryservice\InventoryServiceApplication.class
+com\streamscale\inventoryservice\EmbeddedOrderConsumer.class
+com\streamscale\inventoryservice\model\Inventory.class

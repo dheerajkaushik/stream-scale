@@ -1,0 +1,9 @@
+com\streamscale\orderservice\dto\OrderEvent$OrderDetails.class
+com\streamscale\orderservice\kafka\OrderProducer.class
+com\streamscale\orderservice\repository\OrderRepository.class
+com\streamscale\orderservice\controller\OrderController.class
+com\streamscale\orderservice\OrderResultConsumer.class
+com\streamscale\orderservice\config\KafkaConfig.class
+com\streamscale\orderservice\dto\OrderEvent.class
+com\streamscale\orderservice\OrderServiceApplication.class
+com\streamscale\orderservice\model\Order.class

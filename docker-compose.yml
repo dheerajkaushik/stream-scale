@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  ## 1. Zookeeper (Required for Kafka)
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - 22181:2181
+
+  ## 2. Apache Kafka (The Message Broker)
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    depends_on:
+      - zookeeper
+    ports:
+      - 29092:29092
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      # Expose Kafka to host (your PC) and other containers
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_IGNORE_LISTENERS_ON_ZW_PORT: "true"
+
+#  ## 3. Order Database (Isolated DB for Order Service)
+#  postgres-order:
+#    image: postgres:15
+#    container_name: postgres_order
+#    environment:
+#      POSTGRES_USER: neondb_owner
+#      POSTGRES_PASSWORD: npg_maCInqM1Ybc5
+#      POSTGRES_DB: neondb
+#    ports:
+#      - 5431:5432  # Accessible on localhost:5431
+#    volumes:
+#      - postgres_order_data:/var/lib/postgresql/data
+
+#  ## 4. Inventory Database (Isolated DB for Inventory Service)
+#  postgres-inventory:
+#    image: postgres:15
+#    container_name: postgres_inventory
+#    environment:
+#      POSTGRES_USER: admin
+#      POSTGRES_PASSWORD: password
+#      POSTGRES_DB: inventory_db
+#    ports:
+#      - 5432:5432 # Accessible on localhost:5432
+#    volumes:
+#      - postgres_inventory_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_order_data:
+  postgres_inventory_data:

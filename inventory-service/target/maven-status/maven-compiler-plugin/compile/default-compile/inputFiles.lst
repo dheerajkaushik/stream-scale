@@ -1,0 +1,6 @@
+D:\webd\stream-scale\inventory-service\src\main\java\com\streamscale\inventoryservice\config\KafkaConfig.java
+D:\webd\stream-scale\inventory-service\src\main\java\com\streamscale\inventoryservice\dto\OrderEvent.java
+D:\webd\stream-scale\inventory-service\src\main\java\com\streamscale\inventoryservice\InventoryServiceApplication.java
+D:\webd\stream-scale\inventory-service\src\main\java\com\streamscale\inventoryservice\kafka\OrderConsumer.java
+D:\webd\stream-scale\inventory-service\src\main\java\com\streamscale\inventoryservice\model\Inventory.java
+D:\webd\stream-scale\inventory-service\src\main\java\com\streamscale\inventoryservice\repository\InventoryRepository.java
